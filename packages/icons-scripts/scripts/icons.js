@@ -73,6 +73,7 @@ export function generateIcons(options) {
             delete copy.symbol;
             delete copy.content;
             delete copy.subcomponents;
+            delete copy.filepath;
 
             return copy;
           }),
