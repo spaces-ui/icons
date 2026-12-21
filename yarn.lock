@@ -932,6 +932,85 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@spaces-ui/icons-monorepo@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "@spaces-ui/icons-monorepo@workspace:."
+  dependencies:
+    "@biomejs/biome": "npm:^2.6.10"
+    husky: "npm:^9.1.7"
+    lint-staged: "npm:^17.7.0"
+  languageName: unknown
+  linkType: soft
+
+"@spaces-ui/icons-scripts@workspace:^, @spaces-ui/icons-scripts@workspace:packages/icons-scripts":
+  version: 0.0.0-use.local
+  resolution: "@spaces-ui/icons-scripts@workspace:packages/icons-scripts"
+  dependencies:
+    "@jsquash/oxipng": "npm:^2.3.0"
+    "@swc/cli": "npm:^0.8.1"
+    "@swc/core": "npm:^1.16.30"
+    glob: "npm:^15.0.3"
+    hast-util-from-html: "npm:^2.1.0"
+    image-size: "npm:^2.1.0"
+    kebab-case: "npm:^2.0.2"
+    postcss: "npm:^8.5.34"
+    postcss-js: "npm:^5.1.1"
+    property-information: "npm:^7.2.0"
+    react-attr-converter: "npm:^0.3.1"
+    sharp: "npm:^0.35.6"
+    stringify-entities: "npm:^4.0.5"
+    stringify-object: "npm:^7.0.0"
+    svgo: "npm:^4.1.0"
+    typescript: "npm:^7.0.2"
+  languageName: unknown
+  linkType: soft
+
+"@spaces-ui/icons-sprite@workspace:^, @spaces-ui/icons-sprite@workspace:packages/icons-sprite":
+  version: 0.0.0-use.local
+  resolution: "@spaces-ui/icons-sprite@workspace:packages/icons-sprite"
+  dependencies:
+    "@size-limit/file": "npm:^14.3.0"
+    "@size-limit/webpack": "npm:^14.3.0"
+    "@swc/cli": "npm:^0.8.1"
+    "@swc/core": "npm:^1.16.30"
+    "@swc/helpers": "npm:^0.5.24"
+    "@types/node": "npm:^26.6.12"
+    "@types/react": "npm:^19.0.1"
+    concurrently: "npm:^10.1.0"
+    react: "npm:^19.0.0"
+    react-dom: "npm:^19.0.0"
+    size-limit: "npm:^14.3.0"
+    ts-node: "npm:^10.9.2"
+    typescript: "npm:^7.0.2"
+  peerDependencies:
+    react: ^18 || ^19
+  languageName: unknown
+  linkType: soft
+
+"@spaces-ui/icons@workspace:packages/icons":
+  version: 0.0.0-use.local
+  resolution: "@spaces-ui/icons@workspace:packages/icons"
+  dependencies:
+    "@rspack/cli": "npm:^2.3.7"
+    "@rspack/core": "npm:^2.3.7"
+    "@size-limit/file": "npm:^14.3.0"
+    "@size-limit/webpack": "npm:^14.3.0"
+    "@spaces-ui/icons-scripts": "workspace:^"
+    "@spaces-ui/icons-sprite": "workspace:^"
+    "@swc/cli": "npm:^0.8.1"
+    "@swc/core": "npm:^1.16.30"
+    "@swc/helpers": "npm:^0.5.24"
+    "@types/react": "npm:^19.0.1"
+    react: "npm:^19.0.0"
+    react-color: "npm:^2.18.0"
+    react-dom: "npm:^19.0.0"
+    size-limit: "npm:^14.3.0"
+    typescript: "npm:^7.0.2"
+  peerDependencies:
+    react: ^18 || ^19
+  languageName: unknown
+  linkType: soft
+
 "@swc/cli@npm:^0.8.1":
   version: 0.8.1
   resolution: "@swc/cli@npm:0.8.1"
@@ -1375,85 +1454,6 @@ __metadata:
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
-
-"@spaces-ui/icons-monorepo@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "@spaces-ui/icons-monorepo@workspace:."
-  dependencies:
-    "@biomejs/biome": "npm:^2.6.10"
-    husky: "npm:^9.1.7"
-    lint-staged: "npm:^17.7.0"
-  languageName: unknown
-  linkType: soft
-
-"@spaces-ui/icons-scripts@workspace:^, @spaces-ui/icons-scripts@workspace:packages/icons-scripts":
-  version: 0.0.0-use.local
-  resolution: "@spaces-ui/icons-scripts@workspace:packages/icons-scripts"
-  dependencies:
-    "@jsquash/oxipng": "npm:^2.3.0"
-    "@swc/cli": "npm:^0.8.1"
-    "@swc/core": "npm:^1.16.30"
-    glob: "npm:^15.0.3"
-    hast-util-from-html: "npm:^2.1.0"
-    image-size: "npm:^2.1.0"
-    kebab-case: "npm:^2.0.2"
-    postcss: "npm:^8.5.34"
-    postcss-js: "npm:^5.1.1"
-    property-information: "npm:^7.2.0"
-    react-attr-converter: "npm:^0.3.1"
-    sharp: "npm:^0.35.6"
-    stringify-entities: "npm:^4.0.5"
-    stringify-object: "npm:^7.0.0"
-    svgo: "npm:^4.1.0"
-    typescript: "npm:^7.0.2"
-  languageName: unknown
-  linkType: soft
-
-"@spaces-ui/icons-sprite@workspace:^, @spaces-ui/icons-sprite@workspace:packages/icons-sprite":
-  version: 0.0.0-use.local
-  resolution: "@spaces-ui/icons-sprite@workspace:packages/icons-sprite"
-  dependencies:
-    "@size-limit/file": "npm:^14.3.0"
-    "@size-limit/webpack": "npm:^14.3.0"
-    "@swc/cli": "npm:^0.8.1"
-    "@swc/core": "npm:^1.16.30"
-    "@swc/helpers": "npm:^0.5.24"
-    "@types/node": "npm:^26.6.12"
-    "@types/react": "npm:^19.0.1"
-    concurrently: "npm:^10.1.0"
-    react: "npm:^19.0.0"
-    react-dom: "npm:^19.0.0"
-    size-limit: "npm:^14.3.0"
-    ts-node: "npm:^10.9.2"
-    typescript: "npm:^7.0.2"
-  peerDependencies:
-    react: ^18 || ^19
-  languageName: unknown
-  linkType: soft
-
-"@spaces-ui/icons@workspace:packages/icons":
-  version: 0.0.0-use.local
-  resolution: "@spaces-ui/icons@workspace:packages/icons"
-  dependencies:
-    "@rspack/cli": "npm:^2.3.7"
-    "@rspack/core": "npm:^2.3.7"
-    "@size-limit/file": "npm:^14.3.0"
-    "@size-limit/webpack": "npm:^14.3.0"
-    "@swc/cli": "npm:^0.8.1"
-    "@swc/core": "npm:^1.16.30"
-    "@swc/helpers": "npm:^0.5.24"
-    "@types/react": "npm:^19.0.1"
-    "@spaces-ui/icons-scripts": "workspace:^"
-    "@spaces-ui/icons-sprite": "workspace:^"
-    react: "npm:^19.0.0"
-    react-color: "npm:^2.18.0"
-    react-dom: "npm:^19.0.0"
-    size-limit: "npm:^14.3.0"
-    typescript: "npm:^7.0.2"
-  peerDependencies:
-    react: ^18 || ^19
-  languageName: unknown
-  linkType: soft
 
 "@webassemblyjs/ast@npm:1.14.1, @webassemblyjs/ast@npm:^1.14.1":
   version: 1.14.1
