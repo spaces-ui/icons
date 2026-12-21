@@ -6,7 +6,7 @@ const iconsMap = fs.readFileSync(path.resolve(process.cwd(), 'dist/icons-map.jso
   encoding: 'utf-8',
 });
 
-export default {
+const docsConfig = {
   mode: 'production',
   entry: './src/docs/docs.js',
   output: {
@@ -56,3 +56,21 @@ export default {
     }),
   ],
 };
+
+/** Single-file ESM build used by the Spaces UI documentation site; React comes from an import map. */
+const esmConfig = {
+  mode: 'production',
+  entry: './dist/index.js',
+  output: {
+    path: path.resolve(process.cwd(), 'docs/esm'),
+    filename: 'index.js',
+    module: true,
+    library: { type: 'module' },
+  },
+  externalsType: 'module',
+  externals: ['react', 'react/jsx-runtime'],
+  performance: { hints: false },
+  plugins: [new rspack.CopyRspackPlugin({ patterns: ['src/deprecated.json'] })],
+};
+
+export default [docsConfig, esmConfig];
