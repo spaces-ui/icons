@@ -1,0 +1,295 @@
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import * as glob from 'glob';
+import { fromHtml } from 'hast-util-from-html';
+import { toJsx } from './to-jsx.js';
+import { dashToCamel, longestCommonPrefix, sortArrayAlphabetically } from './utils.js';
+
+/**
+ * @typedef {Object} Icon
+ * @property {string} id
+ * @property {string} size
+ * @property {string} prefix
+ * @property {string} dirname
+ * @property {string} filename
+ * @property {string} filepath
+ * @property {string} componentName
+ * @property {string} content
+ * @property {Icon[]} subcomponents
+ * @property {Record<string, string>} [attrs]
+ * @property {boolean} [isSubcomponent]
+ */
+
+/**
+ * @param {string} name
+ * @param {string|number} prefix
+ * @return {string}
+ */
+function getIconComponentName(name, prefix = '') {
+  return `Icon${dashToCamel(prefix)}${dashToCamel(name)}`;
+}
+
+/**
+ * @param {string} name
+ * @return {[id: string, size: string]}
+ */
+function getIconIdAndSize(name) {
+  const idMatches = name.match(/(\w+?)(_\d+)?$/);
+  const id = idMatches ? idMatches[1] : name;
+
+  const sizeMatches = name.match(/_(\d+)$/);
+  const size = sizeMatches ? sizeMatches[1] : '';
+
+  return [id, size];
+}
+
+/**
+ * @param {string | null} [name]
+ * @return {string}
+ */
+function getReplacementIconComponentName(name) {
+  if (!name) {
+    return undefined;
+  }
+
+  const [id, size] = getIconIdAndSize(name);
+  return getIconComponentName(id, size);
+}
+
+/**
+ * @typedef {import('./options').DeprecatedIcons} DeprecatedIcons
+ * @param {string} src
+ * @param {string} pattern
+ * @param {string} [prefix]
+ * @param {DeprecatedIcons} [deprecatedIcons]
+ * @return {Icon[]}
+ */
+function dirMap(src, pattern, prefix = '', deprecatedIcons) {
+  const files = sortArrayAlphabetically(glob.sync(path.posix.join(src, `./svg/${pattern}/*.svg`)));
+
+  const { common, parts } = files
+    .map((filepath) => {
+      const { name, dir } = path.parse(filepath);
+      const content = fs.readFileSync(filepath, 'utf-8');
+
+      const dirname = dir.split(path.sep).pop();
+
+      const [id, size] = getIconIdAndSize(name);
+
+      const deprecated = Object.hasOwn(deprecatedIcons, name);
+
+      return {
+        id,
+        size,
+        content,
+        dirname,
+        filepath,
+        deprecated,
+        filename: name,
+        componentName: getIconComponentName(id, prefix + size),
+        replacement: deprecated
+          ? getReplacementIconComponentName(deprecatedIcons[name])
+          : undefined,
+      };
+    })
+    .reduce(
+      (icons, icon) => {
+        if (icon.filename.includes('_part_')) {
+          icons.parts.push(icon);
+        } else {
+          icons.common.push(icon);
+        }
+
+        return icons;
+      },
+      {
+        common: [],
+        parts: [],
+      },
+    );
+
+  return common.concat(sortIconsByLongestCommonPrefix(parts));
+}
+
+/**
+ * Sorts icons relative to their subcomponents; the logic is described in Readme.md.
+ *
+ * @param {Icon[]} icons
+ */
+function sortIconsByLongestCommonPrefix(icons) {
+  const prefixes = icons.map(({ filename }, index) => {
+    let longestPrefix = filename;
+
+    for (let i = 0; i < icons.length; i++) {
+      if (index === i) {
+        continue;
+      }
+
+      // Drop part of the string if it does not end with _
+      const commonPrefix = longestCommonPrefix(filename, icons[i].filename).replace(
+        /([\s\S]+_)[^_]+$/,
+        '$1',
+      );
+
+      if (commonPrefix.length > 0 && commonPrefix.length < longestPrefix.length) {
+        longestPrefix = commonPrefix;
+      }
+    }
+
+    return longestPrefix;
+  });
+
+  const prefixGroups = {};
+
+  icons.forEach((icon, index) => {
+    const prefix = prefixes[index];
+    const sizePrefix = `${icon.size}${prefixes[index]}`;
+
+    icon.prefix = prefix;
+
+    prefixGroups[sizePrefix] ??= [];
+    prefixGroups[sizePrefix].push(icon);
+  });
+
+  return Object.values(prefixGroups)
+    .map((group) =>
+      group.sort(({ filename: a }, { filename: b }) => a.length - b.length || a.localeCompare(b)),
+    )
+    .map((icons) => {
+      icons[0].subcomponents = icons.slice(1).map((icon) => {
+        icon.isSubcomponent = true;
+
+        return icon;
+      });
+
+      return icons[0];
+    });
+}
+
+/**
+ *
+ * @typedef {import('./options').DeprecatedIcons} DeprecatedIcons
+ * @param {string} src
+ * @param {string[]} extraCategories
+ * @param {string} [prefix]
+ * @param {DeprecatedIcons} [deprecatedIcons]
+ * @param {(content: string) => string} [optimizeFn]
+ * @return {Icon[]}
+ */
+export async function createIconsMap(
+  src,
+  extraCategories = [],
+  prefix = '',
+  deprecatedIcons = {},
+  optimizeFn = (content) => content,
+) {
+  const icons = [
+    ...dirMap(src, '[0-9][0-9]', prefix, deprecatedIcons),
+    ...extraCategories.flatMap((category) => dirMap(src, category, prefix, deprecatedIcons)),
+  ];
+
+  const promises = icons.map((icon) => prepareIconMapEntity(icon, optimizeFn));
+
+  return await Promise.all(promises);
+}
+
+const urlRegex = /url\(#(.*?)\)/g;
+
+class JSXExpression {
+  #value;
+  constructor(value) {
+    this.#value = value;
+  }
+
+  toString() {
+    return this.#value;
+  }
+}
+
+/**
+ * Adds a prefix to ids inside the svg element
+ *
+ * @param {import('hast').RootContent} el
+ * @param {string} prefix
+ */
+function svgIdPrefix(el, prefix) {
+  if (!['element', 'root'].some((type) => type === el.type)) {
+    return void 0;
+  }
+
+  for (const key in el.properties) {
+    if (!Object.hasOwn(el.properties, key)) {
+      continue;
+    }
+
+    /**
+     * @type {string}
+     */
+    const value = el.properties[key];
+
+    if (key === 'id') {
+      el.properties[key] = new JSXExpression(`\`${prefix}\${reactId}${value}\``);
+      continue;
+    }
+
+    if (key === 'xLinkHref') {
+      el.properties[key] = new JSXExpression(`\`#${prefix}\${reactId}${value.replace(/^#/, '')}\``);
+      continue;
+    }
+
+    if (urlRegex.test(value)) {
+      el.properties[key] = new JSXExpression(
+        `\`${value.replace(urlRegex, (_match, id) => `url(#${prefix}\${reactId}${id})`)}\``,
+      );
+    }
+  }
+
+  for (const child of el.children) {
+    svgIdPrefix(child, prefix);
+  }
+}
+
+/**
+ * @param {Compiler} compiler
+ * @param {Icon} icon
+ * @param {(content: string) => string} [optimizeFn]
+ */
+async function prepareIconMapEntity(icon, optimizeFn) {
+  const subcomponentsPromises = icon.subcomponents?.map((icon) =>
+    prepareIconMapEntity(icon, optimizeFn),
+  );
+  const subcomponents = subcomponentsPromises
+    ? await Promise.all(subcomponentsPromises)
+    : undefined;
+
+  const content = optimizeFn(icon.content);
+
+  const tree = fromHtml(content, { fragment: true, space: 'svg' });
+  svgIdPrefix(tree, icon.filename);
+
+  const svg = tree.children[0];
+  const svgContent = svg.children.reduce((jsxContent, tree) => jsxContent + toJsx(tree), '');
+
+  // Supported attributes
+  const attrs = Object.fromEntries(
+    Object.entries({
+      fill: svg.properties.fill,
+      preserveAspectRatio: svg.properties.preserveAspectRatio,
+    }).filter(([, value]) => value !== undefined),
+  );
+
+  if (!svg.properties.viewBox) {
+    console.warn(`Icon ${icon.filename} has no viewBox`);
+  }
+
+  return {
+    ...icon,
+    width: svg.properties.width,
+    height: svg.properties.height,
+    viewBox: svg.properties.viewBox,
+    attrs: Object.keys(attrs).length ? attrs : undefined,
+    subcomponents,
+    symbolId: icon.filename,
+    symbol: svgContent,
+  };
+}

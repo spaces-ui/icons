@@ -1,0 +1,45 @@
+{
+  "name": "@spaces-ui/icons-scripts",
+  "version": "5.5.0",
+  "description": "Tools for building SVG icons",
+  "homepage": "https://spaces-ui.github.io/icons/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spaces-ui/icons.git",
+    "directory": "packages/icons-scripts"
+  },
+  "license": "MIT",
+  "author": "Spaces UI contributors",
+  "scripts": {
+    "test": "node --test 'test/*.test.js'",
+    "prepack": "cp ../../LICENSE LICENSE"
+  },
+  "dependencies": {
+    "@jsquash/oxipng": "^2.3.0",
+    "@swc/core": "^1.16.30",
+    "glob": "^15.0.3",
+    "hast-util-from-html": "^2.1.0",
+    "image-size": "^2.1.0",
+    "kebab-case": "^2.0.2",
+    "postcss": "^8.5.34",
+    "postcss-js": "^5.1.1",
+    "property-information": "^7.2.0",
+    "react-attr-converter": "^0.3.1",
+    "sharp": "^0.35.6",
+    "stringify-entities": "^4.0.5",
+    "stringify-object": "^7.0.0",
+    "svgo": "^4.1.0"
+  },
+  "devDependencies": {
+    "@swc/cli": "^0.8.1",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "type": "module",
+  "exports": "./index.js",
+  "publishConfig": {
+    "access": "public"
+  }
+}
