@@ -169,12 +169,41 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@icons/material@npm:^0.2.4":
-  version: 0.2.4
-  resolution: "@icons/material@npm:0.2.4"
+"@floating-ui/core@npm:^1.8.0, @floating-ui/core@npm:^1.8.1":
+  version: 1.8.1
+  resolution: "@floating-ui/core@npm:1.8.1"
+  dependencies:
+    "@floating-ui/utils": "npm:^0.2.13"
+  checksum: 10/3c1af95ac3107f1c3caf295f398e59e2879ecf039f44a9974bdc688b472e1c278bdc817988a50d78c74e140dc84cdca78a69a8e9304823ab01d70f88f62cfe19
+  languageName: node
+  linkType: hard
+
+"@floating-ui/dom@npm:^1.8.0, @floating-ui/dom@npm:^1.8.1":
+  version: 1.8.1
+  resolution: "@floating-ui/dom@npm:1.8.1"
+  dependencies:
+    "@floating-ui/core": "npm:^1.8.1"
+    "@floating-ui/utils": "npm:^0.2.13"
+  checksum: 10/94b65210e49957651d91414297c94f75771e46cb9999d8cca110bcc952d94a1903553185fe9a6fccbcba496f86af414145f4a713a1437ecc31e7b5e05e313123
+  languageName: node
+  linkType: hard
+
+"@floating-ui/react-dom@npm:^2.1.9":
+  version: 2.1.10
+  resolution: "@floating-ui/react-dom@npm:2.1.10"
+  dependencies:
+    "@floating-ui/dom": "npm:^1.8.1"
   peerDependencies:
-    react: "*"
-  checksum: 10/6c248fdb2d226e5af76bb0203d05fd7b9c77003f0197a5ae4baead3d014a27cfb539921fceed89a72e02fa0b583debe3b26b76d84d6f7cb354d3cb2ac00e9353
+    react: ">=16.8.0"
+    react-dom: ">=16.8.0"
+  checksum: 10/7ce1a90eba6f8cdc60a118d2cf3af98c17c1ed1518336c11426f968380ef22f0b09918e28455739151fb44fd854010fb002bdf6b33758bda4554027c7662e809
+  languageName: node
+  linkType: hard
+
+"@floating-ui/utils@npm:^0.2.12, @floating-ui/utils@npm:^0.2.13":
+  version: 0.2.13
+  resolution: "@floating-ui/utils@npm:0.2.13"
+  checksum: 10/3e850f2c661a8fd9c681bb7158c31a0b46a2b7ae9c826e58d59fe56980e671853aa89b31b1ea68efd7bcf1b18d4815147ea643818d8abf40a6feb0bc9d0a1720
   languageName: node
   linkType: hard
 
@@ -932,6 +961,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@spaces-ui/floating-ui@https://github.com/spaces-ui/ui/releases/download/v1.0.0/spaces-ui-floating-ui-0.2.11.tgz":
+  version: 0.2.11
+  resolution: "@spaces-ui/floating-ui@https://github.com/spaces-ui/ui/releases/download/v1.0.0/spaces-ui-floating-ui-0.2.11.tgz"
+  dependencies:
+    "@floating-ui/core": "npm:^1.8.0"
+    "@floating-ui/dom": "npm:^1.8.0"
+    "@floating-ui/react-dom": "npm:^2.1.9"
+    "@floating-ui/utils": "npm:^0.2.12"
+    "@swc/helpers": "npm:^0.5.24"
+  peerDependencies:
+    react: ">=16.8.0"
+    react-dom: ">=16.8.0"
+  checksum: 10/c7cf2b0c4193f23ceeae17bc27a258339c808eb7cf566c9b94eba2111eacf7afb3b697f479b9966cea0f34bfb070983d912d4c3810dd950c9cfb80b668f692e2
+  languageName: node
+  linkType: hard
+
 "@spaces-ui/icons-monorepo@workspace:.":
   version: 0.0.0-use.local
   resolution: "@spaces-ui/icons-monorepo@workspace:."
@@ -997,12 +1042,12 @@ __metadata:
     "@size-limit/webpack": "npm:^14.3.0"
     "@spaces-ui/icons-scripts": "workspace:^"
     "@spaces-ui/icons-sprite": "workspace:^"
+    "@spaces-ui/ui": "https://github.com/spaces-ui/ui/releases/download/v1.0.0/spaces-ui-ui-1.0.0.tgz"
     "@swc/cli": "npm:^0.8.1"
     "@swc/core": "npm:^1.16.30"
     "@swc/helpers": "npm:^0.5.24"
     "@types/react": "npm:^19.0.1"
     react: "npm:^19.0.0"
-    react-color: "npm:^2.18.0"
     react-dom: "npm:^19.0.0"
     size-limit: "npm:^14.3.0"
     typescript: "npm:^7.0.2"
@@ -1010,6 +1055,31 @@ __metadata:
     react: ^18 || ^19
   languageName: unknown
   linkType: soft
+
+"@spaces-ui/ui@https://github.com/spaces-ui/ui/releases/download/v1.0.0/spaces-ui-ui-1.0.0.tgz":
+  version: 1.0.0
+  resolution: "@spaces-ui/ui@https://github.com/spaces-ui/ui/releases/download/v1.0.0/spaces-ui-ui-1.0.0.tgz"
+  dependencies:
+    "@spaces-ui/floating-ui": "npm:^0.2.11"
+    "@spaces-ui/icons": "npm:^3.84.0"
+    "@spaces-ui/utils": "npm:^2.0.2"
+    "@swc/helpers": "npm:^0.5.24"
+  peerDependencies:
+    react: ^18.2.0 || ^19.0.0
+    react-dom: ^18.2.0 || ^19.0.0
+  checksum: 10/b78ed4dca1e893220cae883f263150db2af2f51adea1d8f3744d74ec468344288c16d7710fd21c4b701ee23eb18cc9fbe99b24ff3350298e2d975f4e70929773
+  languageName: node
+  linkType: hard
+
+"@spaces-ui/utils@https://github.com/spaces-ui/utils/releases/download/v2.0.2/spaces-ui-utils-2.0.2.tgz":
+  version: 2.0.2
+  resolution: "@spaces-ui/utils@https://github.com/spaces-ui/utils/releases/download/v2.0.2/spaces-ui-utils-2.0.2.tgz"
+  dependencies:
+    "@swc/helpers": "npm:^0.5.0"
+    clsx: "npm:^2.1.1"
+  checksum: 10/61cb0fd370a8bd206bd21fddb802d45316492f053936af9805baa4df1ca76714d3cd6e609f2a1794e070c9d79808569df85be95dfb1d6111d47a2cf8df3c2fcb
+  languageName: node
+  linkType: hard
 
 "@swc/cli@npm:^0.8.1":
   version: 0.8.1
@@ -1181,7 +1251,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@swc/helpers@npm:^0.5.24":
+"@swc/helpers@npm:^0.5.0, @swc/helpers@npm:^0.5.24":
   version: 0.5.24
   resolution: "@swc/helpers@npm:0.5.24"
   checksum: 10/8e42d7b15d173c54003f4e66bd9d4bf120f6a5a662d232f942e528aaf057fc4ef176e562967c4fa05cf38bd85fa4b21ddb9a512016ebd74996eb0c9e3a4a7fad
@@ -2057,6 +2127,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"clsx@npm:^2.1.1":
+  version: 2.1.1
+  resolution: "clsx@npm:2.1.1"
+  checksum: 10/cdfb57fa6c7649bbff98d9028c2f0de2f91c86f551179541cf784b1cfdc1562dcb951955f46d54d930a3879931a980e32a46b598acaea274728dbe068deca919
+  languageName: node
+  linkType: hard
+
 "comma-separated-tokens@npm:^2.0.0":
   version: 2.0.3
   resolution: "comma-separated-tokens@npm:2.0.3"
@@ -2803,13 +2880,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-tokens@npm:^3.0.0 || ^4.0.0":
-  version: 4.0.0
-  resolution: "js-tokens@npm:4.0.0"
-  checksum: 10/af37d0d913fb56aec6dc0074c163cc71cd23c0b8aad5c2350747b6721d37ba118af35abdd8b33c47ec2800de07dedb16a527ca9c530ee004093e04958bd0cbf2
-  languageName: node
-  linkType: hard
-
 "json-schema-traverse@npm:^1.0.0":
   version: 1.0.0
   resolution: "json-schema-traverse@npm:1.0.0"
@@ -2864,31 +2934,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash-es@npm:^4.17.15":
-  version: 4.18.1
-  resolution: "lodash-es@npm:4.18.1"
-  checksum: 10/8bfad225ef09ef42b04283cdaf7830efcc2ba29ae41b56501c74422155ee1ccaa1f0f6e8319def3451a1fe54dec501c8e4bee622bae2b2d98ac993731e0a5cce
-  languageName: node
-  linkType: hard
-
-"lodash@npm:^4.0.1, lodash@npm:^4.17.15":
-  version: 4.18.1
-  resolution: "lodash@npm:4.18.1"
-  checksum: 10/306fea53dfd39dad1f03d45ba654a2405aebd35797b673077f401edb7df2543623dc44b9effbb98f69b32152295fff725a4cec99c684098947430600c6af0c3f
-  languageName: node
-  linkType: hard
-
-"loose-envify@npm:^1.4.0":
-  version: 1.4.0
-  resolution: "loose-envify@npm:1.4.0"
-  dependencies:
-    js-tokens: "npm:^3.0.0 || ^4.0.0"
-  bin:
-    loose-envify: cli.js
-  checksum: 10/6517e24e0cad87ec9888f500c5b5947032cdfe6ef65e1c1936a0c48a524b81e65542c9c3edc91c97d5bddc806ee2a985dbc79be89215d613b1de5db6d1cfe6f4
-  languageName: node
-  linkType: hard
-
 "lowercase-keys@npm:^3.0.0":
   version: 3.0.0
   resolution: "lowercase-keys@npm:3.0.0"
@@ -2911,13 +2956,6 @@ __metadata:
   version: 1.3.6
   resolution: "make-error@npm:1.3.6"
   checksum: 10/b86e5e0e25f7f777b77fabd8e2cbf15737972869d852a22b7e73c17623928fccb826d8e46b9951501d3f20e51ad74ba8c59ed584f610526a48f8ccf88aaec402
-  languageName: node
-  linkType: hard
-
-"material-colors@npm:^1.2.1":
-  version: 1.2.6
-  resolution: "material-colors@npm:1.2.6"
-  checksum: 10/7ad6df7ee7de15d8b8f95191c2310db6b99934ce01b592b38d7c6e2ce119fc6d37699356fb148dd3e6ba63a5ec68cc16d466b972d96fc5364ab85238a3fe2429
   languageName: node
   linkType: hard
 
@@ -3096,13 +3134,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"object-assign@npm:^4.1.1":
-  version: 4.1.1
-  resolution: "object-assign@npm:4.1.1"
-  checksum: 10/fcc6e4ea8c7fe48abfbb552578b1c53e0d194086e2e6bbbf59e0a536381a292f39943c6e9628af05b5528aa5e3318bb30d6b2e53cadaf5b8fe9e12c4b69af23f
-  languageName: node
-  linkType: hard
-
 "onetime@npm:^6.0.0":
   version: 6.0.0
   resolution: "onetime@npm:6.0.0"
@@ -3241,17 +3272,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:^15.5.10":
-  version: 15.8.1
-  resolution: "prop-types@npm:15.8.1"
-  dependencies:
-    loose-envify: "npm:^1.4.0"
-    object-assign: "npm:^4.1.1"
-    react-is: "npm:^16.13.1"
-  checksum: 10/7d959caec002bc964c86cdc461ec93108b27337dabe6192fb97d69e16a0c799a03462713868b40749bfc1caf5f57ef80ac3e4ffad3effa636ee667582a75e2c0
-  languageName: node
-  linkType: hard
-
 "property-information@npm:^6.0.0":
   version: 6.5.0
   resolution: "property-information@npm:6.5.0"
@@ -3294,23 +3314,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-color@npm:^2.18.0":
-  version: 2.19.3
-  resolution: "react-color@npm:2.19.3"
-  dependencies:
-    "@icons/material": "npm:^0.2.4"
-    lodash: "npm:^4.17.15"
-    lodash-es: "npm:^4.17.15"
-    material-colors: "npm:^1.2.1"
-    prop-types: "npm:^15.5.10"
-    reactcss: "npm:^1.2.0"
-    tinycolor2: "npm:^1.4.1"
-  peerDependencies:
-    react: "*"
-  checksum: 10/7d3e01a735e91896795422af20187afae79df9301d0658ac017cfff75d905af27dac25f5009c68c29b3e0d8ce03d220360ba0fe8ee0379cbb8a3535e73de934b
-  languageName: node
-  linkType: hard
-
 "react-dom@npm:^19.0.0":
   version: 19.0.0
   resolution: "react-dom@npm:19.0.0"
@@ -3322,26 +3325,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-is@npm:^16.13.1":
-  version: 16.13.1
-  resolution: "react-is@npm:16.13.1"
-  checksum: 10/5aa564a1cde7d391ac980bedee21202fc90bdea3b399952117f54fb71a932af1e5902020144fb354b4690b2414a0c7aafe798eb617b76a3d441d956db7726fdf
-  languageName: node
-  linkType: hard
-
 "react@npm:^19.0.0":
   version: 19.0.0
   resolution: "react@npm:19.0.0"
   checksum: 10/2490969c503f644703c88990d20e4011fa6119ddeca451e9de48f6d7ab058d670d2852a5fcd3aa3cd90a923ab2815d532637bd4a814add402ae5c0d4f129ee71
-  languageName: node
-  linkType: hard
-
-"reactcss@npm:^1.2.0":
-  version: 1.2.3
-  resolution: "reactcss@npm:1.2.3"
-  dependencies:
-    lodash: "npm:^4.0.1"
-  checksum: 10/af811015b102b5551c9e22d61203d08b9e026ad1e40f810afb2d03d13abe6610a2e2a52e3511837a385b79633d67591c8e0c32fb58e3fd7bb42ddc6a618bb065
   languageName: node
   linkType: hard
 
@@ -3894,13 +3881,6 @@ __metadata:
   dependencies:
     convert-hrtime: "npm:^5.0.0"
   checksum: 10/949c45fcb873f2d26fda3db1b7f7161ce65206f6e94a7c6c9bf3a5a07a373570dba57ca5c1f816efa6326adbc3f9e93bb6ef19a7a220f4259a917e1192d49418
-  languageName: node
-  linkType: hard
-
-"tinycolor2@npm:^1.4.1":
-  version: 1.6.0
-  resolution: "tinycolor2@npm:1.6.0"
-  checksum: 10/066c3acf4f82b81c58a0d3ab85f49407efe95ba87afc3c7a16b1d77625193dfbe10dd46c26d0a263c1137361dd5a6a68bff2fb71def5fb9b9aec940fb030bcd4
   languageName: node
   linkType: hard
 

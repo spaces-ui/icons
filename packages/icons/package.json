@@ -47,11 +47,11 @@
     "@size-limit/file": "^14.3.0",
     "@size-limit/webpack": "^14.3.0",
     "@spaces-ui/icons-scripts": "workspace:^",
+    "@spaces-ui/ui": "https://github.com/spaces-ui/ui/releases/download/v1.0.0/spaces-ui-ui-1.0.0.tgz",
     "@swc/cli": "^0.8.1",
     "@swc/core": "^1.16.30",
     "@types/react": "^19.0.1",
     "react": "^19.0.0",
-    "react-color": "^2.18.0",
     "react-dom": "^19.0.0",
     "size-limit": "^14.3.0",
     "typescript": "^7.0.2"

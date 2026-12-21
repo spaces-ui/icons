@@ -1,0 +1,249 @@
+.page,
+.page *,
+.modal,
+.modal * {
+  box-sizing: border-box;
+}
+
+.page {
+  min-block-size: 100vh;
+  color: var(--spaces--color_text_primary);
+  background: var(--spaces--color_background_content);
+}
+
+.header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  max-inline-size: 1200px;
+  padding: 12px 24px;
+  margin-inline: auto;
+}
+
+.logo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-inline-end: auto;
+  font-size: 18px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+}
+
+.main {
+  max-inline-size: 1200px;
+  padding-inline: 24px;
+  margin-inline: auto;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  padding: 56px 24px;
+  margin-block: 8px 12px;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(circle at 85% 10%, #818cf8 0, transparent 45%),
+    radial-gradient(circle at 10% 100%, #7c3aed 0, transparent 50%), #4338ca;
+  border-radius: 24px;
+}
+
+.heroTitle {
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.15;
+}
+
+.heroText {
+  max-inline-size: 560px;
+}
+
+.heroText a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.install {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 16px;
+  color: #fff;
+  background: rgb(0 0 0 / 0.28);
+  border-radius: 12px;
+}
+
+.code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.toolbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  padding-block: 12px;
+  background: var(--spaces--color_background_content);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+.sizes,
+.colors {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.sizes {
+  flex-wrap: wrap;
+}
+
+.sizes > :not(legend) {
+  flex: none;
+  inline-size: auto;
+}
+
+.legend {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.styleControl {
+  inline-size: 300px;
+}
+
+.color {
+  inline-size: 28px;
+  block-size: 28px;
+  border: 3px solid var(--spaces--color_background_content);
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.color[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px currentcolor;
+}
+
+.count {
+  padding-block: 8px;
+  color: var(--spaces--color_text_secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  inline-size: 100%;
+  block-size: 124px;
+  padding: 12px 8px;
+  color: inherit;
+  background: var(--spaces--color_background_secondary);
+  border-radius: 14px;
+}
+
+.cardIcon {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.cardIcon svg {
+  max-inline-size: 72px;
+  max-block-size: 64px;
+}
+
+.cardName {
+  display: -webkit-box;
+  max-inline-size: 100%;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--spaces--color_text_secondary);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  padding: 48px 24px 32px;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 16px 24px;
+}
+
+.preview {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 176px;
+  color: var(--spaces--color_icon_primary);
+  background: var(--spaces--color_background_secondary);
+  border-radius: 16px;
+}
+
+@media (max-width: 767px) {
+  .header,
+  .main {
+    padding-inline: 16px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .hero {
+    padding: 36px 20px;
+  }
+
+  .sizes {
+    flex-wrap: nowrap;
+    padding-block: 2px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .styleControl {
+    inline-size: 100%;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

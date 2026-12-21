@@ -29,5 +29,10 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0"
   },
-  "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba"
+  "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
+  "resolutions": {
+    "@spaces-ui/icons": "workspace:packages/icons",
+    "@spaces-ui/floating-ui": "https://github.com/spaces-ui/ui/releases/download/v1.0.0/spaces-ui-floating-ui-0.2.11.tgz",
+    "@spaces-ui/utils": "https://github.com/spaces-ui/utils/releases/download/v2.0.2/spaces-ui-utils-2.0.2.tgz"
+  }
 }

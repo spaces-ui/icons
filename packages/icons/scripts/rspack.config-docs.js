@@ -11,7 +11,9 @@ const docsConfig = {
   entry: './src/docs/docs.js',
   output: {
     path: path.resolve(process.cwd(), 'docs'),
+    assetModuleFilename: '[name][ext]',
   },
+  performance: { hints: false },
   module: {
     rules: [
       {
@@ -42,17 +44,22 @@ const docsConfig = {
         test: /\.css$/i,
         type: 'css/auto',
       },
+      {
+        test: /\.svg$/i,
+        type: 'asset/resource',
+      },
     ],
   },
   plugins: [
     new rspack.HtmlRspackPlugin({
       template: './src/docs/docs.html',
-      title: 'Spaces Icons',
       hash: true,
-      scriptLoading: 'blocking',
     }),
     new rspack.DefinePlugin({
       'window.ICONS': iconsMap,
+    }),
+    new rspack.CopyRspackPlugin({
+      patterns: ['src/docs/favicon.ico', { from: 'src/svg', to: 'svg' }],
     }),
   ],
 };
